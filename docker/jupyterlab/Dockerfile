@@ -25,6 +25,13 @@ RUN umask 002 && \
     mamba env update -q -f /tmp/environment.yml && \
     mamba clean --all -f -y
 
+# Install Pip packages
+# --------------------
+# Kept out of environment.yml: mamba's pip step can fail when the solve replaces mamba itself
+COPY requirements.txt /tmp/
+RUN umask 002 && \
+    pip install --no-cache-dir -r /tmp/requirements.txt
+
 # Configure Lab extensions
 # ------------------------
 # https://jupyterlab.readthedocs.io/en/stable/user/directories.html

@@ -14,5 +14,7 @@ from marimo_jupyter_extension.config import (
 # Sandbox mode enables per-notebook dependency management and venv selection.
 c.MarimoProxyConfig.no_sandbox = True
 
+c.MarimoProxyConfig.allow_origins = ["*"]
+
 # Startup timeout in seconds (default: 60)
 # c.MarimoProxyConfig.timeout = 120
